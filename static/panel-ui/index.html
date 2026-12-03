@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SVA-Forge Guard — Jira &amp; Confluence Panel</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .hdr h2 { margin: 0; font-size: 15px; }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #0ea5e933;
+      color: var(--accent);
+      border: 1px solid #0284c7;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; font-weight: 600; }
+    textarea, input {
+      width: 100%;
+      background: #020617;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    button {
+      background: #0052cc;
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #0747a6; }
+    button.sec { background: #334155; }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      margin: 8px 0 0;
+      overflow-x: auto;
+      font-size: 11px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .badge-ok { color: var(--ok); font-weight: 700; }
+    .badge-bad { color: var(--bad); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h2>SVA-Forge Guard</h2>
+    <span class="pill" id="modeBadge">Forge Custom UI</span>
+  </div>
+  <div class="card">
+    <label for="ticketInput">Jira Issue / Confluence Excerpt</label>
+    <textarea id="ticketInput" rows="4">Investigate auth timeout on billing webhook for alice.corp@example.com with secret key sk-ant-api03-DemoSecret9988776655443322.</textarea>
+    <div class="row">
+      <button type="button" id="btnSeal">1. Seal PII &amp; Stego</button>
+      <button type="button" id="btnAudit">2. Audit RFC Quote</button>
+      <button type="button" id="btnPipeline" class="sec">3. Run Full 3-Layer Gate</button>
+    </div>
+  </div>
+  <div class="card">
+    <div>Status: <span id="statusLabel" class="badge-ok">READY</span></div>
+    <pre id="outputBox">Select a Forge resolver action above.</pre>
+  </div>
+
+  <script>
+    (function () {
+      const ticketEl = document.getElementById('ticketInput');
+      const statusEl = document.getElementById('statusLabel');
+      const outputEl = document.getElementById('outputBox');
+      const modeBadge = document.getElementById('modeBadge');
+
+      async function callResolver(functionKey, payload) {
+        if (window.__FORGE_BRIDGE__ && typeof window.__FORGE_BRIDGE__.invoke === 'function') {
+          return window.__FORGE_BRIDGE__.invoke(functionKey, payload);
+        }
+        modeBadge.textContent = 'Offline Panel Preview';
+        const text = String(payload.text || payload.rawTicketText || '');
+        const hasSecret = /sk-ant-|AKIA|ghp_|\d{3}-\d{2}-\d{4}/.test(text);
+        const sealedText = text
+          .replace(/\b(?:sk|pk|rk)-[A-Za-z0-9_-]{12,}\b/g, '⟦SECRET_1⟧')
+          .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '⟦EMAIL_1⟧');
+        return {
+          ok: true,
+          previewMode: true,
+          functionKey,
+          secretDetected: hasSecret,
+          sealedText,
+        };
+      }
+
+      function render(res, isOk) {
+        statusEl.textContent = isOk ? 'PASS' : 'BLOCKED';
+        statusEl.className = isOk ? 'badge-ok' : 'badge-bad';
+        outputEl.textContent = JSON.stringify(res, null, 2);
+      }
+
+      document.getElementById('btnSeal').addEventListener('click', async () => {
+        const res = await callResolver('sealTicket', { ticketKey: 'SEC-402', text: ticketEl.value });
+        render(res, Boolean(res && res.ok));
+      });
+      document.getElementById('btnAudit').addEventListener('click', async () => {
+        const res = await callResolver('auditRfc', {
+          sourceText: ticketEl.value,
+          draftText: 'Investigate auth timeout on billing webhook.',
+        });
+        render(res, Boolean(res && res.ok));
+      });
+      document.getElementById('btnPipeline').addEventListener('click', async () => {
+        const res = await callResolver('runPipeline', {
+          ticketKey: 'SEC-402',
+          rawTicketText: ticketEl.value,
+          sourceEvidence: 'Webhook timeout observed at 3000 ms across 2 retries in prod.',
+          draftRfc: 'RFC mitigates webhook timeout observed at 3000 ms across 2 retries.',
+        });
+        render(res, Boolean(res && res.ok));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "sva-forge-guard",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fail-closed Atlassian Forge, Rovo Agent, and MCP DevSecOps verification guard: split-token PII/secret sealing, Unicode stego-injection defense, SVA-ER/1 & IETF AER-1 receipt gates, and SVA-JEV/1 epistemic RFC auditing.",
+  "license": "Apache-2.0",
+  "main": "./src/index.js",
+  "bin": {
+    "sva-forge-mcp": "mcp/sva-forge-mcp.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "mcp": "node ./mcp/sva-forge-mcp.mjs",
+    "verify-manifest": "node ./scripts/verify-manifest.mjs"
+  },
+  "dependencies": {
+    "@eyeoverthink/sva-gate": "^1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eyeoverthink/sva-forge-guard.git"
+  },
+  "homepage": "https://eyeoverthink.github.io/sva-forge-guard/",
+  "keywords": [
+    "atlassian-forge",
+    "rovo",
+    "jira",
+    "confluence",
+    "mcp",
+    "sva-standard",
+    "sva-er-1",
+    "aer-1",
+    "sva-jev-1",
+    "devsecops"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
