@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-1. **Node.js 22+** (`manifest.yml` targets `nodejs22.x`).
+1. **Node.js Runtime:** `manifest.yml` targets `nodejs22.x`. Notice `@forge/cli` itself currently enforces **`Node.js ^22.23.4 || ^24.22.1 || >=26.12.1`** (if running an older local patch such as `v24.11.1`, run `winget upgrade OpenJS.NodeJS` or switch via `nvm use 22` before running `forge` commands).
 2. **Atlassian Forge CLI** (`npm install -g @forge/cli`).
 3. An Atlassian developer cloud site with Jira, Confluence, and Rovo enabled.
 
