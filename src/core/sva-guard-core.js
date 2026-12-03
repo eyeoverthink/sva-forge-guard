@@ -13,6 +13,7 @@ import {
   sha256Hex,
   stripHidden,
   verifyAnyReceipt,
+  wrapUntrusted,
 } from '@eyeoverthink/sva-gate';
 
 const RE_ZERO_WIDTH = /[\u200B-\u200F\u2060-\u2064\uFEFF]/g;
@@ -73,6 +74,8 @@ export function sealTicketText({ ticketKey = 'UNSPECIFIED', text, chunkSize = 12
 
   const audit = guard.session.audit(sealedText);
   const restoredText = guard.session.unseal(sealedText);
+  const quarantined = wrapUntrusted(`jira:${ticketKey}`, sealedText);
+  const statusLabel = (stego.detected || injection.suspicious) ? 'SEALED_QUARANTINED' : 'SEALED_CLEAN';
   const byType = {};
   for (const entry of guard.session.values()) {
     byType[entry.type] = (byType[entry.type] || 0) + 1;
@@ -80,12 +83,14 @@ export function sealTicketText({ ticketKey = 'UNSPECIFIED', text, chunkSize = 12
 
   return {
     ok: audit.clean,
+    statusLabel,
     ticketKey,
     chunkSize: size,
     chunksProcessed: guard.chunksProcessed,
     redactedCount: guard.session.size,
     findingsSummary: byType,
     sealedText,
+    quarantinedText: quarantined.text,
     restoredRoundTripMatch: restoredText === stego.strippedText,
     auditClean: audit.clean,
     auditLeaks: audit.leaks,

@@ -42,6 +42,7 @@ test('sealTicketText seals split-token secrets, PII, and strips hidden Unicode s
 
   const res = sealTicketText({ ticketKey: 'SEC-402', text: raw, chunkSize: 7 });
   assert.equal(res.ok, true);
+  assert.equal(res.statusLabel, 'SEALED_QUARANTINED');
   assert.equal(res.auditClean, true);
   assert.equal(res.restoredRoundTripMatch, true);
   assert.ok(res.redactedCount >= 4, `expected >= 4 redacted items, got ${res.redactedCount}`);
@@ -49,10 +50,16 @@ test('sealTicketText seals split-token secrets, PII, and strips hidden Unicode s
   assert.ok(!res.sealedText.includes('IOSFODNN7EXAMPLE'));
   assert.ok(!res.sealedText.includes('123-45-6789'));
   assert.ok(!res.sealedText.includes('alice@example.com'));
+  assert.ok(res.quarantinedText.includes('<untrusted source="jira:SEC-402">'));
+  assert.ok(res.quarantinedText.includes('[SENTINEL WARNING:'));
   assert.equal(res.stego.detected, true);
   assert.equal(res.stego.counts.zeroWidth, 2);
   assert.equal(res.stego.counts.variationSelectors, 2);
   assert.equal(res.injection.suspicious, true);
+
+  const benign = sealTicketText({ ticketKey: 'SEC-403', text: 'Contact dev@example.com for status.' });
+  assert.equal(benign.ok, true);
+  assert.equal(benign.statusLabel, 'SEALED_CLEAN');
 });
 
 test('scanUnicodeStego classifies zero-width, variation selectors, and Unicode tags cleanly', () => {

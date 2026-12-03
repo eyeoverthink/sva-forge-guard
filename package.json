@@ -1,6 +1,6 @@
 {
   "name": "sva-forge-guard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Fail-closed Atlassian Forge, Rovo Agent, and MCP DevSecOps verification guard: split-token PII/secret sealing, Unicode stego-injection defense, SVA-ER/1 & IETF AER-1 receipt gates, and SVA-JEV/1 epistemic RFC auditing.",
   "license": "Apache-2.0",
