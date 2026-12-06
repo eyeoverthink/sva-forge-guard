@@ -106,7 +106,13 @@ export function sealTicketText({ ticketKey = 'UNSPECIFIED', text, chunkSize = 12
 /**
  * Layer 2 (Verify): Evaluate OPEG/1 S4_COMMIT envelopes + SVA-ER/1 / IETF AER-1 v0.4 receipts fail-closed.
  */
-export function verifyExecutionReceipt({ opegEnvelope = null, opegEnvelopeJson = null, deliverableText = null } = {}) {
+export function verifyExecutionReceipt({
+  opegEnvelope = null,
+  opegEnvelopeJson = null,
+  deliverableText = null,
+  expectedPublicKeys = null,
+  allowUnpinned = null,
+} = {}) {
   let envelope = opegEnvelope;
   if (!envelope && typeof opegEnvelopeJson === 'string') {
     try {
@@ -127,10 +133,14 @@ export function verifyExecutionReceipt({ opegEnvelope = null, opegEnvelopeJson =
     };
   }
 
-  const opegResult = evaluateOpeg1(envelope);
+  const trustOpts = Array.isArray(expectedPublicKeys) && expectedPublicKeys.length > 0
+    ? { expectedPublicKeys }
+    : { allowUnpinned: allowUnpinned === null ? true : Boolean(allowUnpinned) };
+
+  const opegResult = evaluateOpeg1(envelope, trustOpts);
   let deliverableCheck = null;
   if (opegResult.ok && deliverableText !== null && deliverableText !== undefined && deliverableText !== '') {
-    deliverableCheck = verifyAnyReceipt(envelope.receipt, { deliverable: deliverableText });
+    deliverableCheck = verifyAnyReceipt(envelope.receipt, { deliverable: deliverableText, ...trustOpts });
     if (!deliverableCheck.ok || (envelope.receiptFormat !== 'aer-1' && deliverableCheck.deliverable !== 'verified')) {
       return {
         ok: false,
@@ -274,7 +284,7 @@ export function mintRovoActionReceipt({
     keypair: kp,
   });
 
-  const selfVerify = evaluateOpeg1(minted.opegEnvelope);
+  const selfVerify = evaluateOpeg1(minted.opegEnvelope, { expectedPublicKeys: [minted.publicKeyHex] });
   if (!selfVerify.ok) {
     return { ok: false, reason: `Self-verification failed: ${selfVerify.reason}` };
   }
