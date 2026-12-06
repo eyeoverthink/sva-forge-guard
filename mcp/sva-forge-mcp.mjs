@@ -13,7 +13,7 @@ import {
 
 export const FORGE_MCP_SERVER_INFO = {
   name: 'sva-forge-guard',
-  version: '1.0.2',
+  version: '1.1.0',
 };
 
 export const FORGE_MCP_TOOLS = [
@@ -88,8 +88,8 @@ export const FORGE_MCP_TOOLS = [
         gate: { type: 'string', enum: ['pass', 'blocked', 'integrity_only'], description: 'Fail-closed OPEG/1 gate decision.' },
         receiptFormat: { type: 'string', description: 'Detected embedded receipt format (sva-er/1, aer-1, or none).' },
         reason: { type: 'string', description: 'Exact pass or fail-closed rejection reason.' },
-        receiptOutcome: { description: 'Underlying receipt verification result object or null.' },
-        deliverableCheck: { description: 'Deliverable hash check result object or null.' },
+        receiptOutcome: { type: ['object', 'null'], description: 'Underlying receipt verification result object or null.' },
+        deliverableCheck: { type: ['object', 'null'], description: 'Deliverable hash check result object or null.' },
       },
     },
   },
@@ -132,7 +132,7 @@ export const FORGE_MCP_TOOLS = [
         reason: { type: 'string', description: 'Verified status or exact rejection reason.' },
         newTerms: { type: 'array', items: { type: 'string', description: 'Unseen identifier or term absent from sourceText.' }, description: 'Sorted list of invented terms or ticket/CVE IDs found in draftText.' },
         claimTrace: { type: 'object', description: 'Underlying SVA-JEV/1 claim_trace evaluation result.' },
-        quoteCheck: { description: 'Optional SVA-JEV/1 verbatim quote_check result object or null.' },
+        quoteCheck: { type: ['object', 'null'], description: 'Optional SVA-JEV/1 verbatim quote_check result object or null.' },
       },
     },
   },
@@ -220,8 +220,8 @@ export const FORGE_MCP_TOOLS = [
         blockedReasons: { type: 'array', items: { type: 'string', description: 'Single blocking finding message.' }, description: 'List of all security or epistemic reasons that triggered BLOCK_REVIEW.' },
         seal: { type: 'object', description: 'Layer 1 streaming PII and stego-injection seal result.' },
         rfcAudit: { type: 'object', description: 'Layer 3 SVA-JEV/1 epistemic RFC audit result.' },
-        receiptSummary: { description: 'Summary of the signed SVA-ER/1 receipt ({ fxId, missionId, deliverableSha256, merkleRoot }) or null.' },
-        opegEnvelope: { description: 'Signed OPEG/1 S4_COMMIT envelope for downstream verification or null.' },
+        receiptSummary: { type: ['object', 'null'], description: 'Summary of the signed SVA-ER/1 receipt ({ fxId, missionId, deliverableSha256, merkleRoot }) or null.' },
+        opegEnvelope: { type: ['object', 'null'], description: 'Signed OPEG/1 S4_COMMIT envelope for downstream verification or null.' },
       },
     },
   },
