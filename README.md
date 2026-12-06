@@ -1,5 +1,9 @@
 # SVA-Forge Guard (Codegeist 2026)
 
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.eyeoverthink%2Fsva--forge--guard-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.eyeoverthink/sva-forge-guard)
+[![Glama Score](https://glama.ai/mcp/servers/eyeoverthink/sva-forge-guard/badges/score.svg)](https://glama.ai/mcp/servers/eyeoverthink/sva-forge-guard)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
+
 **Fail-closed AI verification, split-token PII/secret sealing with `<untrusted>` Sentinel quarantine, hidden Unicode stego-injection defense, and cryptographic execution receipts for Atlassian Jira, Confluence, Rovo Agents, and MCP workflows.**
 
 - **Live Zero-Backend Interactive Simulator (GitHub Pages):** https://eyeoverthink.github.io/sva-forge-guard/
