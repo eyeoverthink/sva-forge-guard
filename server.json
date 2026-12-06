@@ -6,12 +6,12 @@
     "url": "https://github.com/eyeoverthink/sva-forge-guard",
     "source": "github"
   },
-  "version": "1.0.2",
+  "version": "1.1.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@eyeoverthink/sva-forge-guard",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "transport": {
         "type": "stdio"
       }
