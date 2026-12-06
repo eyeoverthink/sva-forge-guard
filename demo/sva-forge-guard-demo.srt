@@ -1,108 +1,108 @@
 1
-00:00:04,000 --> 00:00:13,060
+00:00:04,000 --> 00:00:12,590
 SVA-Forge Guard: a fail-closed privacy, receipt and fact-check gate for Jira, Confluence, Rovo and MCP.
 
 2
-00:00:14,120 --> 00:00:19,450
+00:00:12,690 --> 00:00:19,010
 Teams paste raw Jira tickets straight into AI agents. And tickets leak things.
 
 3
-00:00:20,510 --> 00:00:26,740
+00:00:19,110 --> 00:00:26,030
 This sample ticket holds an email, a real-looking API key, and an SSN.
 
 4
-00:00:27,800 --> 00:00:37,910
+00:00:26,130 --> 00:00:38,180
 It also hides two invisible characters (U+200B, U+FE0F) before a prompt injection.
 
 5
-00:00:38,970 --> 00:00:43,850
+00:00:38,280 --> 00:00:43,850
 The simulator runs fully offline in the browser: WebCrypto, no backend.
 
 6
-00:00:46,000 --> 00:00:49,460
+00:00:46,000 --> 00:00:49,430
 Scenario 1: Seal PII + Scan Stego.
 
 7
-00:00:52,710 --> 00:00:57,790
+00:00:51,200 --> 00:00:58,530
 The ticket is split into 20 nine-character chunks, like a token stream.
 
 8
-00:01:01,040 --> 00:01:09,160
+00:01:00,300 --> 00:01:09,420
 3 items sealed: email, key and SSN become placeholder tokens before any cloud model sees them.
 
 9
-00:01:12,410 --> 00:01:17,650
+00:01:11,190 --> 00:01:16,510
 Both hidden carriers stripped: 1 zero-width, 1 variation selector.
 
 10
-00:01:20,900 --> 00:01:29,720
+00:01:18,280 --> 00:01:29,840
 Wrapped in <untrusted> with a SENTINEL WARNING: override-instructions, exfiltration, hidden-unicode(2).
 
 11
-00:01:32,970 --> 00:01:38,350
+00:01:31,610 --> 00:01:38,350
 Verdict: SEALED + QUARANTINED. The agent reads the ticket only as data.
 
 12
-00:01:40,800 --> 00:01:47,080
+00:01:40,600 --> 00:01:47,170
 Layer 2, execution receipts. Scenario 2 mints an SVA-ER/1 receipt for a Rovo result.
 
 13
-00:01:47,740 --> 00:01:59,230
+00:01:47,270 --> 00:01:59,240
 Real WebCrypto Ed25519 signs the deliverable SHA-256 + RFC 6962 Merkle root. Verified: PASS.
 
 14
-00:01:59,890 --> 00:02:09,280
+00:01:59,350 --> 00:02:09,760
 Scenario 3: one changed byte, the hash no longer matches: BLOCK. DIRECT_INFERENCE is refused too.
 
 15
-00:02:09,930 --> 00:02:17,020
+00:02:09,860 --> 00:02:15,650
 (In the browser, the DIRECT_INFERENCE line is a fixed label; the real check is in the Node core and its tests.)
 
 16
-00:02:17,670 --> 00:02:25,810
+00:02:15,750 --> 00:02:25,020
 Layer 3 audits AI-drafted Confluence RFCs. Grounded draft, verbatim quote: PASS.
 
 17
-00:02:26,460 --> 00:02:39,350
+00:02:25,130 --> 00:02:39,550
 Invented CVE-2026-99999, PROJ-8842, 99.99%: not in the source, so BLOCK. No LLM judge involved.
 
 18
-00:02:40,800 --> 00:02:45,190
+00:02:40,800 --> 00:02:46,330
 Scenario 5: all three layers as one Rovo Jira triage pipeline.
 
 19
-00:02:47,910 --> 00:02:55,020
+00:02:47,300 --> 00:02:55,670
 RFC audit passes, but hidden Unicode + injection trip the gate: BLOCK_REVIEW.
 
 20
-00:02:57,740 --> 00:03:03,850
+00:02:56,650 --> 00:03:03,850
 Output: a Jira audit comment preview bound to a SHA-256 and an Ed25519 signature.
 
 21
-00:03:06,500 --> 00:03:13,930
+00:03:06,500 --> 00:03:14,600
 The same gates run inside Jira as a Forge issue panel: SVA-Forge Guard — AI Receipt & Privacy Gate.
 
 22
-00:03:14,580 --> 00:03:20,840
+00:03:15,250 --> 00:03:22,070
 The Rovo agent calls them as actions: seal-ticket-pii and audit-rfc-with-judge.
 
 23
-00:03:31,000 --> 00:03:40,320
+00:03:31,000 --> 00:03:39,500
 MCP bonus: mcp/sva-forge-mcp.mjs, a zero-dependency stdio JSON-RPC 2.0 server with 5 tools.
 
 24
-00:03:41,560 --> 00:03:51,790
+00:03:40,340 --> 00:03:51,210
 npm test: 9 tests, incl. a live child-process MCP roundtrip. 9/9 PASS.
 
 25
-00:03:53,020 --> 00:03:56,820
+00:03:52,060 --> 00:03:56,220
 The same roundtrip by hand: 5 tools listed.
 
 26
-00:03:58,050 --> 00:04:05,650
+00:03:57,060 --> 00:04:05,740
 verify-manifest: nodejs22.x runtime, 5 handlers, both resource paths OK.
 
 27
-00:04:06,880 --> 00:04:11,850
+00:04:06,590 --> 00:04:11,850
 SVA-Forge Guard: seal the ticket, check the facts, sign the action.
 

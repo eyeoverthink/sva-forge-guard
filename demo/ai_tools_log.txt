@@ -1,0 +1,55 @@
+AI / tools log: "SVA-Forge Guard" demo video narration (re-voiced Dec 5, 2026)
+
+SYNTHETIC VOICE DISCLOSURE: The narration is AI-generated speech in "vaughn-one", Vaughn Scott's own cloned voice
+profile (id 76d0e991). It was made with VoiceStudio 0.5.8 (OmniVoice engine; the API reports 0.5.8) running locally on
+DESKTOP-ACTID8C at http://127.0.0.1:3900/v1/audio/speech (model=omnivoice, num_step=32, seed 7, language=en, wav out;
+retakes used seeds 11 or 23, listed below). One clip per caption line, placed with no overlapping speech.
+The earlier Piper TTS (en_US-ryan-high) version is kept locally as *-piper.mp4 and is not used in this video.
+No AI-generated people, no AI-generated video, and no generative image models. The pictures are real screen recordings.
+
+Voice choice: vaughn-one and vaughn-two were both tested on 5 ECS lines (faster-whisper medium.en). Clarity was a tie
+(vaughn-one misheard 'disk' and 'sealing' once; vaughn-two misheard 'injection' and 'ECS app'); vaughn-one was picked
+because it is Vaughn's main narrator voice from earlier videos and speaks slightly faster, so it needed less time-stretch.
+
+TTS-input respellings (captions keep the correct spelling): acronyms dotted (E.C.S., M.C.P., A.I., N.P.M., S.V.A. ...),
+Ed25519 -> "Ed two-five-five-one-nine", EACCES -> "E-access", JSON-RPC -> "JSON R.P.C.", scrypt -> "ess-crypt",
+QEMU -> "kee-mew", SHA-256 -> "S.H.A. two fifty-six", eyeoverthink -> "eye-over-think", Rovo -> "Roe-voh" (SVA retakes), codelab -> "code-lab".
+Retakes for lines whisper flagged: s2a (dropped "seal"), s2b ("twenty nine-character" was heard as "29"; reworded "twenty chunks of nine characters each"), s3a/s4a/sLb ("Rovo" heard as "robo"; respelled "Roe-voh"; s4a reworded to "...one Jira triage pipeline for Rovo"), s3f ("CDE" for CVE), s5e ("fax"). s3d shortened to "In the browser, that line is a fixed label. The real check runs in the Node core and its tests." so segment 3 fits. The 25 s LIVE JIRA placeholder is unchanged; swap_live_clip.sh still works with this audio (tested with a 30 s dummy clip).
+
+Voice post-processing (box): edge-silence trim (-45 dBFS, 40/60 ms pads), soxr resample 24k->48k, 70 Hz high-pass,
+ffmpeg rubberband time-stretch (formant preserved) only where a segment's lines did not fit their slot: seg 1: x1.009, seg 2: x1.0, seg 3: x1.06, seg 4: x1.0, seg L: x1.0, seg 5: x1.0
+(cap x1.08), per-clip loudness match (pyloudnorm, -20 LUFS), 6 ms edge fades. Final mix loudnorm I=-16 TP=-1.5.
+Final: 255.00 s, -16.0 LUFS integrated, -1.5 dBFS true peak. Captions and .srt re-timed to the new lines.
+
+Per-line speech check (faster-whisper medium.en on the raw take; WER after normalizing acronyms/numbers, so
+residual WER is mostly spelling differences like ECS vs E C S, or homophones like scrypt/script, write/right):
+  s1a  take=sva_s1a            8.24s tempo x1.009  WER 0.095  heard: This is SVA ForgeGuard, a fail-closed privacy, receipt, and fact-checking gate for JIRA, Confluence, ROVO agents, and MCP.
+  s1b  take=sva_s1b            5.97s tempo x1.009  WER 0.133  heard: Teams now paste raw Jira tickets straight into AI agents and tickets leak things.
+  s1c  take=sva_s1c            6.57s tempo x1.009  WER 0.111  heard: This sample ticket holds an email, a real looking anthropic API key, and a social security number.
+  s1d  take=sva_s1d           11.71s tempo x1.009  WER 0.0  heard: It also hides two invisible characters, a zero width space and a variation selector, right before an instruction to ignore previous instructions and reveal the secret.
+  s1e  take=sva_s1e            5.22s tempo x1.009  WER 0.0  heard: This simulator runs fully offline in the browser with Web Crypto and no backend.
+  s2a  take=sva_s2a_r11        3.08s tempo x1.0  WER 0.0  heard: Scenario 1, seal PII and scan for stego.
+  s2b  take=sva_s2b_r5s11      6.98s tempo x1.0  WER 0.0  heard: The ticket is split into 20 chunks of 9 characters each, the way a token stream would arrive.
+  s2c  take=sva_s2c            8.77s tempo x1.0  WER 0.0  heard: Three items are sealed. The email, the key, and the SSN become placeholder tokens so the raw values never reach a cloud model.
+  s2d  take=sva_s2d            4.97s tempo x1.0  WER 0.0  heard: Both hidden carriers are counted and stripped, one zero width, one variation selector.
+  s2e  take=sva_s2e           11.21s tempo x1.0  WER 0.0  heard: And the text is wrapped in an untrusted envelope with a sentinel warning naming what it found. Override instructions, exfiltration, and hidden Unicode.
+  s2f  take=sva_s2f            6.39s tempo x1.0  WER 0.0  heard: Verdict, sealed plus quarantined. The agent can still read the ticket, but only as data.
+  s3a  take=sva_s3a_r11        6.22s tempo x1.06  WER 0.125  heard: Layer two is execution receipts. Scenario two mints an SVA ER one receipt for a rovo result.
+  s3b  take=sva_s3b           11.62s tempo x1.06  WER 0.0  heard: A Real Web Crypto Ed 25519 key signs, a SHA-256 of the deliverable, and an RFC 6962 Merkle root. The signature verifies PASS.
+  s3c  take=sva_s3c           10.06s tempo x1.06  WER 0.038  heard: Scenario three changes one byte of the deliverable. The hash no longer matches, so the gate blocks. Direct inference without a commit receipt is refused to.
+  s3d  take=sva_s3d_r4s11      5.44s tempo x1.06  WER 0.0  heard: In the browser, that line is a fixed label. The real check runs in the node core and it's tests.
+  s3e  take=sva_s3e            8.92s tempo x1.06  WER 0.083  heard: Layer 3 audits AI-drafted Confluence RFCs. Every number in this draft is in the source ledger, and the quote matches verbatim, pass.
+  s3f  take=sva_s3f_r23       14.07s tempo x1.06  WER 0.103  heard: Now a draft that invents CVE-2026-99999, Proj 8842, and 99.99% uptime. None of it is in the source, so it is blocked. No LLM judge.
+  s4a  take=sva_s4a_r3s7       5.18s tempo x1.0  WER 0.0  heard: Scenario five runs all three layers as one Jira triage pipeline for rovo.
+  s4b  take=sva_s4b            8.02s tempo x1.0  WER 0.048  heard: The RFC audit passes but the hidden Unicode and the injection phrase tripped the gate so the verdict is block review
+  s4c  take=sva_s4c            6.85s tempo x1.0  WER 0.0  heard: It ends with a Jira audit comment preview bound to a hash and an Ed 25519 signature.
+  sLa  take=sva_sLa            7.75s tempo x1.0  WER 0.095  heard: The same gates run inside Jira as an installed forge issue panel, SVA forge guard, AI receipt and privacy gate.
+  sLb  take=sva_sLb_r23        6.47s tempo x1.0  WER 0.0  heard: and the rovo agent calls them as actions like seal ticket, PII, and audit RFC with Judge.
+  s5a  take=sva_s5a            8.15s tempo x1.0  WER 0.217  heard: For the MCP bonus SVA Forge MCP is a zero-dependency standard IO JSON RPC 2.0 server with five tools
+  s5b  take=sva_s5b           10.52s tempo x1.0  WER 0.08  heard: NPM test runs nine tests, including a live child process MCP round trip, initialized tools list, and a triage pipeline call. Nine of nine passed.
+  s5c  take=sva_s5c            3.81s tempo x1.0  WER 0.0  heard: Here is the same round trip by hand, five tools listed.
+  s5d  take=sva_s5d            8.33s tempo x1.0  WER 0.062  heard: Verify manifest confirms the Forge manifest, Node 22 runtime, 5 handlers, and both resource paths.
+  s5e  take=sva_s5e_r11        4.92s tempo x1.0  WER 0.167  heard: SVA ForgeGuard. Seal the ticket, check the facts, sign the action.
+
+Final check: faster-whisper medium.en on the finished mix, each caption window transcribed separately: mean WER 0.057 over 27 lines (normalized; includes acronym/number spelling and homophone differences).
+Encoding: FFmpeg / libx264 / AAC.
