@@ -1,6 +1,6 @@
 {
-  "name": "sva-forge-guard",
-  "version": "1.0.2",
+  "name": "@eyeoverthink/sva-forge-guard",
+  "version": "1.1.0",
   "mcpName": "io.github.eyeoverthink/sva-forge-guard",
   "type": "module",
   "description": "Fail-closed Atlassian Forge, Rovo Agent, and MCP DevSecOps verification guard: split-token PII/secret sealing, Unicode stego-injection defense, SVA-ER/1 & IETF AER-1 receipt gates, and SVA-JEV/1 epistemic RFC auditing.",
@@ -9,6 +9,9 @@
   "bin": {
     "sva-forge-mcp": "mcp/sva-forge-mcp.mjs"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node -e \"console.log('sva-forge-guard zero-build ESM ready')\"",
     "test": "node --test \"test/*.test.js\"",
@@ -16,7 +19,7 @@
     "verify-manifest": "node ./scripts/verify-manifest.mjs"
   },
   "dependencies": {
-    "@eyeoverthink/sva-gate": "^1.0.0"
+    "@eyeoverthink/sva-gate": "^2.2.4"
   },
   "repository": {
     "type": "git",
