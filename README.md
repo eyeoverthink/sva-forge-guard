@@ -1,3 +1,7 @@
+<!-- status-badge:start -->
+[![Status: Maintained](https://img.shields.io/badge/status-Maintained-blue)](#current-status-dec-14-2026) [![ci.yml](https://github.com/eyeoverthink/sva-forge-guard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eyeoverthink/sva-forge-guard/actions/workflows/ci.yml)
+<!-- status-badge:end -->
+
 # SVA-Forge Guard (Codegeist 2026)
 
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.eyeoverthink%2Fsva--forge--guard-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.eyeoverthink/sva-forge-guard)
