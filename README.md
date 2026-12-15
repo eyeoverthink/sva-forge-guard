@@ -6,6 +6,15 @@
 
 **Fail-closed AI verification, split-token PII/secret sealing with `<untrusted>` Sentinel quarantine, hidden Unicode stego-injection defense, and cryptographic execution receipts for Atlassian Jira, Confluence, Rovo Agents, and MCP workflows.**
 
+<!-- status-2026-12-14:start -->
+## Current status (Dec 14, 2026)
+
+- **What it is:** A fail-closed Atlassian Forge, Rovo Agent and MCP DevSecOps guard (Codegeist 2026 entry).
+- **Live / maintained:** Live and maintained: https://eyeoverthink.github.io/sva-forge-guard/
+- **Just merged:** #7, bump of actions/deploy-pages from v4 to v5 (CI, CodeQL and Pages deploy all green after merge).
+- **Open PRs pending:** None.
+<!-- status-2026-12-14:end -->
+
 - **Live Zero-Backend Interactive Simulator (GitHub Pages):** https://eyeoverthink.github.io/sva-forge-guard/
 - **Open-Source Dependency Disclosure:** Powered by the published zero-dependency npm package [`@eyeoverthink/sva-gate@1.0.0`](https://www.npmjs.com/package/@eyeoverthink/sva-gate) (Apache-2.0, also open-source at [`eyeoverthink/sva-gate`](https://github.com/eyeoverthink/sva-gate)).
 
